@@ -1,26 +1,99 @@
-@import "tailwindcss";
-
+/* ===== COLORES (cambiás uno acá y cambia en toda la página) ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --verde: #0f766e;      /* color principal */
+  --amarillo: #f59e0b;   /* botones importantes */
+  --fondo: #fafaf9;      /* fondo crema */
+  --texto: #292524;      /* letra oscura */
+  --gris: #57534e;       /* letra secundaria */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ===== BASE: vale para toda la página ===== */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+}
+
+a { text-decoration: none; }
+
+/* ===== ENCABEZADO (barra de arriba) ===== */
+.encabezado {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 28px; font-weight: bold; color: var(--verde); }
+.enlace { color: var(--verde); font-weight: bold; }
+
+/* ===== PORTADA (título grande) ===== */
+.portada {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  text-align: center;
+}
+.titulo { font-size: 48px; line-height: 1.2; margin: 0; }
+.resaltado { color: var(--verde); }
+.subtitulo {
+  max-width: 650px;
+  margin: 24px auto 0;
+  font-size: 20px;
+  color: var(--gris);
+}
+
+/* ===== BOTÓN AMARILLO ===== */
+.boton {
+  display: inline-block;
+  margin-top: 40px;
+  background: var(--amarillo);
+  color: black;
+  padding: 20px 40px;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.boton:hover { background: #fbbf24; }
+
+/* ===== TARJETAS DE LOS 3 PASOS ===== */
+.pasos {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 columnas iguales */
+  gap: 24px;
+}
+.tarjeta {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.tarjeta h3 { margin: 16px 0 8px; font-size: 22px; }
+.tarjeta p { margin: 0; color: var(--gris); }
+.numero {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== PIE DE PÁGINA ===== */
+.pie { text-align: center; color: var(--gris); padding-bottom: 40px; }
+
+/* ===== CELULAR: en pantallas chicas, las tarjetas van una abajo de otra ===== */
+@media (max-width: 700px) {
+  .titulo { font-size: 32px; }
+  .pasos { grid-template-columns: 1fr; }
 }
