@@ -7,7 +7,7 @@ type Mensaje = { de: "yo" | "ia"; texto: string };
 
 // Las preguntas que hace el asistente, en orden
 const PREGUNTAS = [
-  "¡Hola! Soy el asistente de estamoscercaIA. ¿Qué necesitás? (por ejemplo: turno con el cardiólogo, análisis de sangre, estudios)",
+  "¡Hola! Soy el asistente de EstamosCercaIA. ¿Qué necesitás? (por ejemplo: turno con el cardiólogo, análisis de sangre, estudios)",
   "¿Para qué día es?",
   "¿A qué hora?",
   "¿En qué hospital o centro médico?",
@@ -18,7 +18,7 @@ export default function ChatBox() {
   const [texto, setTexto] = useState("");
   const [respuestas, setRespuestas] = useState<string[]>([]);
 
-  // Cuando ya respondió todo, mostramos los acompañantes
+  //  muestra los acompañantes
   const terminado = respuestas.length === PREGUNTAS.length;
 
   function enviar() {
@@ -31,10 +31,7 @@ export default function ChatBox() {
       nuevos.push({ de: "ia", texto: PREGUNTAS[nuevasRespuestas.length] });
     } else {
       // ============================================================
-      // TODO (compañero): acá va la IA real.
-      // Mandar nuevasRespuestas a /api/match y mostrar los acompañantes
-      // que devuelva, con el motivo de cada uno.
-      // Por ahora se muestran todos los de la lista.
+      // 
       // ============================================================
       nuevos.push({
         de: "ia",

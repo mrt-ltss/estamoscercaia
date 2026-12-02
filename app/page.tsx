@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const pasos = [
   { n: "1", titulo: "Contanos qué necesitás", texto: "Un turno médico, estudios, una gestión. Elegís día y hora." },
-  { n: "2", titulo: "Te recomendamos un AT", texto: "La IA elige al acompañante más adecuado de tu zona." },
+  { n: "2", titulo: "Te recomendamos un Acompañante", texto: "La IA elige al acompañante más adecuado de tu zona." },
   { n: "3", titulo: "Seguí todo en tiempo real", texto: "Te avisamos cuando llegó y cuando terminó." },
 ];
 
@@ -20,8 +20,7 @@ export default function Home() {
           <span className="resaltado">una situación de salud</span>
         </h1>
         <p className="subtitulo">
-          Conectamos a personas que necesitan compañía con Acompañantes
-          Terapéuticos verificados, cerca de su casa y en el momento justo.
+          Conectamos a personas que necesitan compañía con Acompañantes, cerca de su casa y en el momento justo.
         </p>
         <Link href="/chat" className="boton">Pedir un acompañante</Link>
       </section>
@@ -37,7 +36,7 @@ export default function Home() {
       </section>
 
       <footer className="pie">
-        El AT acompaña y asiste: no reemplaza al médico ni interpreta resultados.
+        Acompaña y asiste: no reemplaza al médico ni interpreta resultados.
       </footer>
     </main>
   );
