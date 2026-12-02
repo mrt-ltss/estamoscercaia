@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <main className="pagina">
       <header className="encabezado">
-        <span className="logo">Cerca</span>
-        <Link href="/solicitar" className="enlace">Solicitar acompañante</Link>
+        <span className="logo">EstamosCercaIA</span>
+        <Link href="/chat" className="enlace">Solicitar acompañante</Link>
       </header>
 
       <section className="portada">
@@ -23,7 +23,7 @@ export default function Home() {
           Conectamos a personas que necesitan compañía con Acompañantes
           Terapéuticos verificados, cerca de su casa y en el momento justo.
         </p>
-        <Link href="/solicitar" className="boton">Pedir un acompañante</Link>
+        <Link href="/chat" className="boton">Pedir un acompañante</Link>
       </section>
 
       <section className="pasos">
