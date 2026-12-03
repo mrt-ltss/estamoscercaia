@@ -1,0 +1,8 @@
+Radiografía de ejemplo para el portal de estudios
+=================================================
+Guardá acá el archivo "radiografia-torax.jpg". Desde la carpeta del proyecto, en PowerShell:
+
+Invoke-WebRequest -Uri "https://upload.wikimedia.org/wikipedia/commons/a/a1/Normal_posteroanterior_%28PA%29_chest_radiograph_%28X-ray%29.jpg" -OutFile "public\estudios\radiografia-torax.jpg" -UserAgent "EstamosCercaIA-hackathon/1.0"
+
+Autor: Mikael Häggström. Licencia: CC0 (dominio público).
+Fuente: https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg

@@ -8,6 +8,8 @@ type Pedido = {
   hora: string;
   lugar: string;
   zona: string;
+  edad?: number | null;
+  condicion?: string;
 };
 
 // Lo que devolvemos al chat
@@ -30,10 +32,14 @@ export async function POST(request: Request) {
 
   // Si no hay clave, devolvemos todos sin ordenar para que la demo no se rompa
   if (!process.env.GEMINI_API_KEY) {
-    return Response.json({ recomendaciones: respaldo(), conIA: false, error: "No se encontró GEMINI_API_KEY" });
+    return Response.json({ recomendaciones: respaldo(pedido), conIA: false, error: "No se encontró GEMINI_API_KEY" });
   }
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+  // El ORDEN lo calcula el código (reglas claras); la IA filtra por horario y explica
+  const puntajes = new Map(ATS.map((a) => [a.id, puntajeCodigo(a, pedido)]));
+  const ordenados = [...ATS].sort((a, b) => puntajes.get(b.id)! - puntajes.get(a.id)!);
 
   const prompt = `
 Sos el sistema de matching de EstamosCercaIA, una app que conecta a personas que
@@ -45,23 +51,34 @@ PEDIDO DEL USUARIO
 - Hora: ${pedido.hora}
 - Hospital o centro médico: ${pedido.lugar}
 - Zona donde vive: ${pedido.zona}
+- Edad de quien pide: ${pedido.edad ?? "no informada"}
+- Apoyos que necesita (opcional): ${pedido.condicion || "ninguno informado"}
 
-ACOMPAÑANTES DISPONIBLES (JSON)
-${JSON.stringify(ATS)}
+ACOMPAÑANTES, YA ORDENADOS POR CERCANÍA, AFINIDAD Y EXPERIENCIA (JSON)
+${JSON.stringify(
+  ordenados.map((a) => ({
+    id: a.id,
+    nombre: a.nombre,
+    zona: a.zona,
+    experiencia: a.experiencia,
+    especialidades: a.especialidades,
+    horarios: a.horarios,
+    descripcion: a.descripcion,
+    movilidad: a.movilidad,
+  }))
+)}
 
 INSTRUCCIONES
-1. Descartá a quien no trabaje ese día u horario según "horarios".
-2. Ordená al resto con estas prioridades, de mayor a menor peso:
-   a) CERCANÍA (lo más importante): quien vive en la misma localidad que el usuario va primero.
-      Después, quien vive cerca del hospital o centro médico. Quien está lejos va último.
-   b) Afinidad de "especialidades" y "descripcion" con lo que necesita el usuario.
-   c) Experiencia en años.
-3. "puntaje" de 0 a 100 coherente con ese orden (el primero tiene el más alto).
-4. Para cada uno escribí un "motivo" breve (máx. 20 palabras), en español rioplatense,
-   dirigido al usuario, explicando por qué se lo recomendás.
-5. Usá SOLO datos que figuran en el JSON, tal cual. No exageres ni inventes:
-   - Con 1 o 2 años de experiencia no digas "gran" ni "amplia" experiencia; decí la cantidad exacta.
-   - No inventes cercanías: si no sabés si dos localidades son vecinas, no lo afirmes.
+1. Descartá (no incluyas) a quien no trabaje ese día u horario según "horarios".
+2. Devolvé al resto en el MISMO ORDEN en que vienen. No los reordenes.
+3. Para cada uno escribí un "motivo" breve (máx. 20 palabras), en español rioplatense,
+   dirigido al usuario, explicando por qué le sirve. Si vive en la misma localidad que
+   el usuario, mencionalo primero. Si el usuario informó apoyos (silla de ruedas, etc.)
+   y el acompañante tiene experiencia en eso, mencionalo con respeto.
+4. Usá SOLO datos que figuran en el JSON, tal cual. No exageres ni inventes:
+   - Decí los años de experiencia exactos. Nunca "gran" ni "amplia" experiencia.
+   - No inventes cercanías entre localidades.
+5. En "puntaje" poné 0 (lo calcula el sistema).
 6. Usá solo los "id" de la lista. No inventes acompañantes.
 7. No des consejos médicos.`;
 
@@ -103,6 +120,7 @@ INSTRUCCIONES
       const idsValidos = new Set(ATS.map((a) => a.id));
       const recomendaciones = (datos.recomendaciones ?? [])
         .filter((r) => idsValidos.has(r.id))
+        .map((r) => ({ ...r, puntaje: puntajes.get(r.id)! }))
         .sort((a, b) => b.puntaje - a.puntaje);
 
       return Response.json({ recomendaciones, conIA: true, modelo });
@@ -115,10 +133,46 @@ INSTRUCCIONES
   }
 
   // Ningún modelo respondió: plan B
-  return Response.json({ recomendaciones: respaldo(), conIA: false, error: errores });
+  return Response.json({ recomendaciones: respaldo(pedido), conIA: false, error: errores });
 }
 
-// Plan B: todos los acompañantes, sin ranking de la IA
-function respaldo(): Recomendacion[] {
-  return ATS.map((a) => ({ id: a.id, puntaje: 0, motivo: "" }));
+// Plan B: todos los acompañantes ordenados por el puntaje del código, sin motivo de la IA
+function respaldo(pedido: Pedido): Recomendacion[] {
+  return ATS.map((a) => ({ id: a.id, puntaje: puntajeCodigo(a, pedido), motivo: "" })).sort(
+    (a, b) => b.puntaje - a.puntaje
+  );
+}
+
+// Pasa a minúsculas y saca acentos: "Garín" y "garin" quedan iguales
+function normalizar(texto: string): string {
+  return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+}
+
+// Puntaje de 0 a 100 calculado con reglas fijas
+function puntajeCodigo(a: (typeof ATS)[number], pedido: Pedido): number {
+  const zonaAT = normalizar(a.zona);
+  const zonaUsuario = normalizar(pedido.zona ?? "");
+  const lugar = normalizar(pedido.lugar ?? "");
+  const necesidad = normalizar(`${pedido.necesidad ?? ""} ${pedido.condicion ?? ""}`);
+  let puntaje = 0;
+
+  // Vive en la misma localidad que el usuario: lo más importante (+45)
+  if (zonaUsuario && (zonaAT.includes(zonaUsuario) || zonaUsuario.includes(zonaAT))) puntaje += 45;
+
+  // El hospital queda en la localidad del acompañante, ej. "Hospital de Escobar" y "Belén de Escobar" (+20)
+  const palabrasZona = zonaAT.split(/\s+/).filter((p) => p.length > 3);
+  if (palabrasZona.some((p) => lugar.includes(p))) puntaje += 20;
+
+  // Afinidad: palabras de lo que necesita que aparecen en su perfil (+10 por palabra, hasta 20)
+  const perfil = normalizar(
+    [...a.especialidades, a.descripcion, ...a.tiposDeCaso.map((t) => t.tipo)].join(" ")
+  );
+  const palabrasNecesidad = necesidad.split(/[^a-z0-9]+/).filter((p) => p.length > 4);
+  const coincidencias = palabrasNecesidad.filter((p) => perfil.includes(p.slice(0, 6))).length;
+  puntaje += Math.min(coincidencias * 10, 25);
+
+  // Experiencia: 2 puntos por año, hasta 15
+  puntaje += Math.min(a.experiencia * 2, 15);
+
+  return Math.min(puntaje, 100);
 }

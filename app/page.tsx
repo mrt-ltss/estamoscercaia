@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Encabezado from "@/app/components/Encabezado";
 
 const pasos = [
   { n: "1", titulo: "Contanos qué necesitás", texto: "Un turno médico, estudios, una gestión. Elegís día y hora." },
@@ -9,10 +10,7 @@ const pasos = [
 export default function Home() {
   return (
     <main className="pagina">
-      <header className="encabezado">
-        <span className="logo">EstamosCercaIA</span>
-        <Link href="/chat" className="enlace">Solicitar acompañante</Link>
-      </header>
+      <Encabezado />
 
       <section className="portada">
         <h1 className="titulo">
@@ -22,7 +20,7 @@ export default function Home() {
         <p className="subtitulo">
           Conectamos a personas que necesitan compañía con Acompañantes, cerca de su casa y en el momento justo.
         </p>
-        <Link href="/chat" className="boton">Pedir un acompañante</Link>
+        <Link href="/chat?nuevo=1" className="boton">Pedir un acompañante</Link>
       </section>
 
       <section className="pasos">
