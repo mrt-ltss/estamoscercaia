@@ -1,14 +1,12 @@
-import Link from "next/link";
 import ChatBox from "./ChatBox";
+import Encabezado from "@/app/components/Encabezado";
 
 export default function Chat() {
   return (
     <main className="pagina">
-      <header className="encabezado">
-        <Link href="/" className="logo">estamoscercaIA</Link>
-      </header>
+      <Encabezado />
       <section className="formulario">
-        <h2>Asistente de estamoscercaIA</h2>
+        <h2>Asistente de EstamosCercaIA</h2>
         <ChatBox />
       </section>
     </main>

@@ -1,0 +1,21 @@
+FOTOS REALISTAS DE LOS ACOMPAÑANTES
+===================================
+
+Poné acá 8 fotos llamadas 1.jpg, 2.jpg, ... 8.jpg (una por acompañante).
+Si una foto no está, la app muestra el avatar ilustrado de /public/avatars.
+
+  1.jpg  María G.   (mujer, 34 años)
+  2.jpg  Julián R.  (hombre, 41 años)
+  3.jpg  Lucía F.   (mujer, 29 años)
+  4.jpg  Roberto S. (hombre, 58 años)
+  5.jpg  Camila V.  (mujer, 26 años)
+  6.jpg  Diego M.   (hombre, 37 años)
+  7.jpg  Ana P.     (mujer, 45 años)
+  8.jpg  Tomás B.   (hombre, 31 años)
+
+De dónde sacarlas: https://generated.photos/faces
+Son caras generadas por IA de personas que NO existen.
+Licencia: uso gratuito NO comercial, con un enlace de atribución a generated.photos
+(la app ya lo muestra al pie de cada perfil).
+
+Recomendado: fotos cuadradas, de unos 400x400 px.
