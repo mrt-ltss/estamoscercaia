@@ -555,3 +555,29 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.5); overflow: hidden; overscroll-
 .turno-detalle { flex: 1 1 280px; }
 .turno-enlaces { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; font-size: 16px; }
 @media (max-width: 600px) { .turno-enlaces { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 14px; } }
+
+
+/* ===== LOGO ===== */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-img { height: 44px; width: auto; }
+
+/* ===== LOGO A LOS COSTADOS (suave y degradado) ===== */
+.pagina {
+  position: relative;
+  isolation: isolate;          /* mantiene el logo detrás del contenido */
+  min-height: 100vh;
+}
+.pagina::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    url("/logo.png") no-repeat left -70px center / 340px,    /* logo izquierdo */
+    url("/logo.png") no-repeat right -70px center / 340px;   /* logo derecho */
+  opacity: 0.12;                /* qué tan visible */
+  mix-blend-mode: multiply;     /* disimula un fondo blanco de la imagen */
+  /* se ve en los bordes y se borra hacia el centro */
+  -webkit-mask-image: linear-gradient(to right, black 0%, transparent 28%, transparent 72%, black 100%);
+  mask-image: linear-gradient(to right, black 0%, transparent 28%, transparent 72%, black 100%);
+}

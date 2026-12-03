@@ -26,7 +26,10 @@ export default function Encabezado() {
 
   return (
     <header className="encabezado">
-      <Link href="/" className="logo">EstamosCercaIA</Link>
+      <Link href="/" className="logo">
+  <img src="/logo.png" alt="" className="logo-img" />
+  EstamosCercaIA
+</Link>
       <nav className="menu">
         {!listo ? null : sesion ? (
           <>

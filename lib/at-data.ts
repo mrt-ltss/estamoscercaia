@@ -88,7 +88,7 @@ export const ATS: AT[] = [
     verificado: true,
     documentacion: ["DNI validado", "Antecedentes penales", "Experiencia con adultos mayores en silla de ruedas"],
     descripcion: "Experiencia en traslados y acompañamiento de personas con movilidad reducida. Con vehículo.",
-    formacion: ["Acompañante Terapéutico", "Traslado seguro de pacientes"],
+    formacion: ["Sin estudios profesionales", "Traslado seguro de pacientes"],
     idiomas: ["Español"],
     movilidad: "Auto propio adaptado",
     estadisticas: { casosAtendidos: 214, calificacion: 4.8, opiniones: 132, puntualidad: 97, respuestaMin: 12, repiten: 78 },

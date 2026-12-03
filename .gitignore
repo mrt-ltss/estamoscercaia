@@ -41,3 +41,5 @@ yarn-error.log*
 next-env.d.ts
 
 CLAUDE.local.md
+.env.local
+.env.local
