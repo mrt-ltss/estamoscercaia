@@ -16,9 +16,9 @@ type Recomendacion = { id: string; puntaje: number; motivo: string };
 // Modelos a probar en orden: si uno está saturado (503) o no existe, pasa al siguiente
 const MODELOS = [
   process.env.GEMINI_MODEL,
-  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite", // rápido y con menos demanda: va primero
   "gemini-3.6-flash",
-  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
   "gemini-flash-latest",
 ].filter((m, i, lista): m is string => !!m && lista.indexOf(m) === i);
 
@@ -51,12 +51,19 @@ ${JSON.stringify(ATS)}
 
 INSTRUCCIONES
 1. Descartá a quien no trabaje ese día u horario según "horarios".
-2. Ordená al resto por: cercanía de su "zona" a la zona del usuario y al hospital,
-   afinidad de "especialidades" con lo que necesita, y experiencia.
-3. Para cada uno escribí un "motivo" breve (máx. 20 palabras), en español rioplatense,
+2. Ordená al resto con estas prioridades, de mayor a menor peso:
+   a) CERCANÍA (lo más importante): quien vive en la misma localidad que el usuario va primero.
+      Después, quien vive cerca del hospital o centro médico. Quien está lejos va último.
+   b) Afinidad de "especialidades" y "descripcion" con lo que necesita el usuario.
+   c) Experiencia en años.
+3. "puntaje" de 0 a 100 coherente con ese orden (el primero tiene el más alto).
+4. Para cada uno escribí un "motivo" breve (máx. 20 palabras), en español rioplatense,
    dirigido al usuario, explicando por qué se lo recomendás.
-4. Usá solo los "id" de la lista. No inventes acompañantes.
-5. No des consejos médicos.`;
+5. Usá SOLO datos que figuran en el JSON, tal cual. No exageres ni inventes:
+   - Con 1 o 2 años de experiencia no digas "gran" ni "amplia" experiencia; decí la cantidad exacta.
+   - No inventes cercanías: si no sabés si dos localidades son vecinas, no lo afirmes.
+6. Usá solo los "id" de la lista. No inventes acompañantes.
+7. No des consejos médicos.`;
 
   const errores: string[] = [];
 
