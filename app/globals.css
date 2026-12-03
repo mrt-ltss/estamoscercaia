@@ -198,3 +198,11 @@ button.boton:disabled { opacity: 0.4; cursor: not-allowed; }
   font-weight: bold;
   margin-left: 16px;
 }
+.motivo {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f0fdfa;
+  color: var(--verde);
+  font-size: 14px;
+}
